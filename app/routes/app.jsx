@@ -20,6 +20,8 @@ export default function App() {
         <s-link href="/app/additional">Additional page</s-link>
         <s-link href="/app/test">首页</s-link>
         <s-link href="/app/test_page">测试页</s-link>
+        <s-link href="/app/storeProductSyncDashboard">店铺产品同步看板</s-link>
+        <s-link href="/app/productOverview">产品一览表</s-link>
       </s-app-nav>
       <Outlet />
     </AppProvider>
