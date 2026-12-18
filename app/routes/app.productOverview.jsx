@@ -77,37 +77,53 @@ export default function ProductOverview() {
   const { products } = useLoaderData();
 
   return (
-    <s-table paginate>
-      <s-table-header-row>
-        <s-table-header listSlot="primary">Product</s-table-header>
-        <s-table-header listSlot="secondary">Status</s-table-header>
-      </s-table-header-row>
-      <s-table-body>
-        {products.map((product) => (
-          <s-table-row key={product.id}>
-            {product.title}
-          </s-table-row>
-        ))}
-      </s-table-body>
-    </s-table>
-    // <table className="sync-table">
-    //   <thead>
-    //     <tr>
-    //       <th>Product</th>
-    //       <th>Status</th>
-    //       <th>Inventory</th>
-    //     </tr>
-    //   </thead>
-
-    //   <tbody>
-    //     {products.map((product) => (
-    //       <tr key={product.id}>
-    //         <td>{product.title}</td>
-    //         <td>{product.status}</td>
-    //         <td>{product.totalInventory}</td>
-    //       </tr>
-    //     ))}
-    //   </tbody>
-    // </table>
+    <div className="productOverview">
+      <style>{CSS}</style>
+      <s-table paginate>
+        <s-table-header-row>
+          <s-table-header listSlot="primary">商品</s-table-header>
+          <s-table-header listSlot="secondary">状态</s-table-header>
+          <s-table-header listSlot="secondary">库存</s-table-header>
+          <s-table-header listSlot="secondary">更新时间</s-table-header>
+        </s-table-header-row>
+        <s-table-body>
+          {products.map((product) => (
+            <s-table-row key={product.id}>
+              <s-table-cell>
+                <div className="product_info_box">
+                  <div className="product_img">
+                    <s-image 
+                      src={product.imageUrl}
+                      objectFit="cover"
+                      loading="lazy"
+                    ></s-image>
+                  </div>
+                  <div>
+                    <div>{product.title}</div>
+                    <div>{product.minPrice}</div>
+                  </div>
+                </div>
+              </s-table-cell>
+              <s-table-cell>
+                <s-badge
+                  tone={product.status === 'ACTIVE' ? 'success' : ''}
+                >{product.status}</s-badge>
+              </s-table-cell>
+              <s-table-cell>{product.totalInventory}</s-table-cell>
+              <s-table-cell>{product.updatedAt}</s-table-cell>
+            </s-table-row>
+          ))}
+        </s-table-body>
+      </s-table>
+    </div>
   );
 }
+
+const CSS = `
+  .productOverview{position:relative;}
+  .product_info_box{display:flex;align-items: center;gap:5px;}
+  .product_img{
+    width:50px;
+    height:50px;
+  }
+`
